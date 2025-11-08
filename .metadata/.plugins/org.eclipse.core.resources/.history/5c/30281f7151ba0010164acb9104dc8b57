@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite">
+
+	<groups>
+		<run>
+			<include name="Functional" />
+		</run>
+	</groups>
+
+	<listeners>
+		<listener class-name="listener.MyListener"></listener>
+	</listeners>
+
+	<test thread-count="5" name="Test2">
+		<parameter name="browser" value="chrome"></parameter>
+		<parameter name="os" value="WIN-10" />
+		<classes>
+			<class name="testCases.Test_Register_Functionality">
+			<methods>
+				<include name="verifyAccountRegisteration" />
+			</methods>
+			</class>
+			<class name="testCases.Test_Login_Functionality">
+			<methods>
+				<include name="verifyLoginFunctionality" />
+			</methods>
+			</class>
+			<class name="testCases.Test_Buy_Functionality">
+			<methods>
+				<include name="verifyBuyProductFunctionality" />
+			</methods>
+			</class>
+		</classes>
+	</test> <!--
+	Test -->
+
+	<!-- <test thread-count="5" name="Test1">
+  <parameter name="browser" value="edge"></parameter>
+    <classes>
+      <class name="ts_01_register_functionality.Test_Register_Functionality"/>
+      <class name="ts_01_register_functionality.Test_Login_Functionality"/>
+    </classes>
+  </test>--> <!--
+	Test -->
+
+</suite> <!--
+Suite 
+<class name="ts_01_register_functionality.Test_Login_Functionality"/>
+
+
+ -->

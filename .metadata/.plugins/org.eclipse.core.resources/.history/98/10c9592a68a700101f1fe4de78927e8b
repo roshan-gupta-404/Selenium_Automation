@@ -1,0 +1,21 @@
+package utils;
+
+import java.io.FileInputStream;
+import java.io.IOException;
+
+import org.apache.poi.xssf.usermodel.XSSFSheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+
+public class ExcelUtil {
+	
+	public void workBook(String path, String sheetName) throws IOException {
+		FileInputStream file = new FileInputStream(path);
+		XSSFWorkbook workbook = new XSSFWorkbook(file);
+		XSSFSheet sheet = workbook.getSheet(sheetName);
+		
+		int totalRows = sheet.getLastRowNum();
+		int 
+		
+		file.close();
+	}
+}

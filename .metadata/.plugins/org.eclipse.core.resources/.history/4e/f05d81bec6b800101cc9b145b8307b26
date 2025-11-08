@@ -1,0 +1,71 @@
+package testCases;
+
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import pageObjects.CartPage;
+import pageObjects.HomePage;
+import pageObjects.ProductPage;
+import pageObjects.SearchResultPage;
+
+public class Test_Buy_Functionality extends BaseClass {
+
+	public void verifyBuyProductFunctionality() {
+		logger.info("****** verifyBuyProductFunctionality ******");
+
+	}
+
+	@Test
+	public void buyProductBySearch() throws InterruptedException {
+		logger.info("****** verifyBuyProductFunctionality ******");
+
+		String productName = "iMac";
+		byte unit = 1;
+		
+		HomePage hp = new HomePage(driver);
+		SearchResultPage sr = new SearchResultPage(driver);
+		ProductPage pp = new ProductPage(driver);
+		CartPage cp = new CartPage(driver);
+		
+
+		hp.enterSearchKey("mac");
+		hp.clickSearch();
+
+		waitFor5Sec.until(sr.searchHeadingIsPresent());
+		System.out.println(sr.getSearchHeading());
+
+		List<WebElement> searchResult = sr.getSearchResult();
+
+		for (WebElement webElement : searchResult) {
+			if (webElement.getText().equalsIgnoreCase("MacBook Air")) {
+				webElement.click();
+				break;
+			}
+			// make sure to stop the loop as soon as driver navigate to another page
+			// otherwise loop will continue and throw stale element error.
+		}
+		
+		waitFor5Sec.until(pp.productTitleIsPresent());
+		
+		pp.enterQuantity(unit);
+		pp.addToCart();
+		String addToCartMsg = pp.getSuccessMsg();
+		
+		if(!addToCartMsg.toLowerCase().contains("success")) {
+			Assert.fail("Add to cart failed");
+		}
+		
+		Thread.sleep(1000);
+		pp.closeAlert();
+		pp.goToCart();
+		
+		cp.checkout();
+
+//		sr.getSearchResult()
+
+	}
+}

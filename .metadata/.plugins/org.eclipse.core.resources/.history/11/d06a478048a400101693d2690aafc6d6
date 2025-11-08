@@ -1,0 +1,21 @@
+package ts_01_register_functionality;
+
+
+import org.openqa.selenium.WebDriver;
+import org.testng.annotations.Test;
+
+import pageObjects.HomePage;
+
+public class Test_Register_Functionality extends BaseClass{
+	
+	
+	@Test
+	public void verifyAccountRegisteration() {
+		HomePage homepage = new HomePage(driver);
+		
+		homepage.clickMyAccount();
+		homepage.clickRegister();
+	}
+	
+	
+}

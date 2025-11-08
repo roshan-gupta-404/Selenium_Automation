@@ -1,0 +1,34 @@
+package utils;
+
+import java.io.FileInputStream;
+
+import org.apache.poi.xssf.usermodel.XSSFSheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+
+public class ExcelUtil {
+	
+	FileInputStream file;
+	XSSFWorkbook workbook;
+	XSSFSheet sheet;
+	
+	public ExcelUtil(String path, String sheetName) throws Exception {
+		file = new FileInputStream(path);
+		workbook = new XSSFWorkbook(file);
+		sheet = workbook.getSheet(sheetName);
+		
+		int totalCells;
+		int totalRows = sheet.getLastRowNum();
+		
+		if(totalRows>=1) {
+			totalCells = sheet.getRow(1).getLastCellNum();
+		}
+		else {
+			throw new Exception("File is empty");
+		}
+		
+		
+		file.close();
+	}
+	
+	public void 
+}

@@ -1,0 +1,130 @@
+package testCases;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.testng.Assert;
+import org.testng.SkipException;
+import org.testng.annotations.Test;
+import pageObjects.HomePage;
+import pageObjects.LoginPage;
+
+public class Test_Login_Functionality extends BaseClass {
+
+	@Test
+	public void verifyLoginFunctionality() {
+		logger.info("****** Starting TC001_Login_Functionality_Test*******");
+		try {
+			// Initializing page objects
+			HomePage homepage = new HomePage(driver);
+			LoginPage loginpage = new LoginPage(driver);
+
+			// User Cred
+			String email = "teqst@mail.com";
+			String pass = "23qwea!";
+
+			// Navigating to registration page
+			homepage.clickMyAccount();
+			homepage.clickLogin();
+
+			logger.info("*****Passing Credential******");
+			// Filling form
+			loginpage.enterEmail(email);
+			loginpage.enterPassword(pass);
+			loginpage.clickLogin();
+
+//    		 Verifying whether registration was successful or not.
+			try {
+				waitFor5Sec.until(ExpectedConditions.or(ExpectedConditions.titleIs("My Account"), ExpectedConditions
+						.visibilityOfElementLocated(By.xpath("//div[@class='alert alert-danger alert-dismissible']"))));
+			} catch (Exception pe) {
+				try {
+					waitFor5Sec.until(ExpectedConditions.or(ExpectedConditions.titleIs("My Account"),
+							ExpectedConditions.visibilityOfElementLocated(
+									By.xpath("//div[@class='alert alert-danger alert-dismissible']"))));
+				} catch (Exception se) {
+					System.out.println(se.getMessage());
+				}
+			}
+			
+			logger.info("*******Validating Expected Message******");
+			try {
+//				Assert.assertEquals(getTitleOfPage(), "My Account", "Login Failed");
+				if(getTitleOfPage().equals("\"My Account\"")) {
+					Assert.assertTrue(true);
+				}
+				else {
+					logger.error("Test Failed");
+					logger.debug("Debug logs");
+					Assert.fail();
+				}
+			} catch (Exception e) {
+				System.out.println(e.getMessage());
+				Assert.fail();
+				
+			}
+
+		} catch (Exception e) {
+			logger.error("Test Failed");
+			logger.debug("Debug logs");
+			Assert.fail();
+		}
+		logger.info("****** Finished TC001_Login_Functionality_Test*******");
+	}
+	
+	public void login(String email, String pass) {
+		logger.info("****** Starting Login Functiont*******");
+		try {
+			// Initializing page objects
+			HomePage homepage = new HomePage(driver);
+			LoginPage loginpage = new LoginPage(driver);
+
+
+			// Navigating to registration page
+			homepage.clickMyAccount();
+			homepage.clickLogin();
+
+			logger.info("*****Passing Credential******");
+			// Filling form
+			loginpage.enterEmail(email);
+			loginpage.enterPassword(pass);
+			loginpage.clickLogin();
+
+//    		 Verifying whether registration was successful or not.
+			try {
+				waitFor5Sec.until(ExpectedConditions.or(ExpectedConditions.titleIs("My Account"), ExpectedConditions
+						.visibilityOfElementLocated(By.xpath("//div[@class='alert alert-danger alert-dismissible']"))));
+			} catch (Exception pe) {
+				try {
+					waitFor5Sec.until(ExpectedConditions.or(ExpectedConditions.titleIs("My Account"),
+							ExpectedConditions.visibilityOfElementLocated(
+									By.xpath("//div[@class='alert alert-danger alert-dismissible']"))));
+				} catch (Exception se) {
+					System.out.println(se.getMessage());
+				}
+			}
+			
+			logger.info("*******Validating Expected Message******");
+			try {
+//				Assert.assertEquals(getTitleOfPage(), "My Account", "Login Failed");
+				if(getTitleOfPage().equals("\"My Account\"")) {
+					Assert.assertTrue(true);
+				}
+				else {
+					logger.error("Test Failed");
+					logger.debug("Debug logs");
+					Assert.fail();
+				}
+			} catch (Exception e) {
+				System.out.println(e.getMessage());
+				Assert.fail();
+				
+			}
+
+		} catch (Exception e) {
+			logger.error("Test Failed");
+			logger.debug("Debug logs");
+			Assert.fail();
+		}
+		logger.info("****** Finished TC001_Login_Functionality_Test*******");
+	}
+}

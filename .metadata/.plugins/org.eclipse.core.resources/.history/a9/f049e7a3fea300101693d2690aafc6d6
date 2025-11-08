@@ -1,0 +1,12 @@
+package ts_01_register_functionality;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Test_Register_Functionality {
+	public WebDriver driver;
+	public void setup() {
+		driver = new ChromeDriver();
+		driver.get(null);
+	}
+}

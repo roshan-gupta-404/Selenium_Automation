@@ -1,0 +1,70 @@
+package pageObjects;
+
+import java.util.List;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+public class productPage extends BasePage {
+	
+//	Constructor
+	public productPage(WebDriver driver) {
+		super(driver);
+	}
+	
+//  Locators
+	@FindBy(xpath = "//*[@id=\"content\"]/div[1]/div[2]/h1")
+	WebElement productTitle;
+	
+	@FindBy(xpath = "//*[@id=\"content\"]/div[1]/div[2]/ul[1]/li[1]/a")
+	WebElement productBrand;
+	
+	@FindBy(xpath = "//div[@id='content']//div//div//ul//li//h2//span")
+	WebElement productPrice;
+	
+	@FindBy(xpath = "//input[@id='input-quantity']")
+	WebElement inputQuantity;
+	
+	@FindBy(xpath = "//button[@id='button-cart']")
+	WebElement addToCartBtn;
+	
+	@FindBy(xpath = "//div[@id='alert']//div")
+	WebElement successMsg;
+	
+	@FindBy(xpath = "//button[@data-bs-toggle='dropdown']")
+	WebElement cartBtn;
+	
+	@FindBy(partialLinkText = " View Cart")
+	WebElement goTo;
+	
+//	Actions
+	public String getProductTitle() {
+		return productTitle.getText();
+	}
+	public String getBrandName() {
+		return productBrand.getText();
+	}
+	public String getPrice() {
+		return productPrice.getText();
+	}
+	public void getPrice(int amt) {
+		inputQuantity.sendKeys(Integer.toString(amt));
+	}
+	public void addToCart() {
+		addToCartBtn.click();
+	}
+	public void getSuccessMsg() {
+		successMsg.getText();
+	}
+	public void clickOnCart() {
+		cartBtn.click();
+	}
+//	public void clickRegister() {
+//		registerLink.click();
+//	}
+//	public void clickLogin() {
+//		loginLink.click();
+//	}
+	
+}

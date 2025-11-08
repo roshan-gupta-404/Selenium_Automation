@@ -1,0 +1,40 @@
+package ts_01_register_functionality;
+
+
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.testng.annotations.Test;
+
+import pageObjects.HomePage;
+import pageObjects.RegisterPage;
+
+public class Test_Register_Functionality extends BaseClass{
+	
+	
+	@Test
+	public void verifyAccountRegisteration() {
+		//Initializing Page objects
+		HomePage homepage = new HomePage(driver);
+		RegisterPage registerpage = new RegisterPage(driver);
+		
+		// Navigating to registration page
+		homepage.clickMyAccount();
+		homepage.clickRegister();
+		
+		// Filling form
+		registerpage.enterFirstName("Test");
+		registerpage.enterLastName("Member");
+		registerpage.enterEmail("test@email.com");
+		registerpage.enterPassword("T1@estmember");
+		registerpage.scrollIntoView(registerpage.continueButton);
+		wait.until(ExpectedConditions.visibilityOfElementLocated(continueButton));
+//		registerpage.scrollIntoView();
+//		registerpage.subscibeNewsletter();
+//		registerpage.agreePrivacyPolicy();
+//		registerpage.submitForm();
+
+	}
+	
+	
+}

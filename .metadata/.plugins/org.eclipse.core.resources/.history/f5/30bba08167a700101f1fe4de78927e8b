@@ -1,0 +1,12 @@
+package utils;
+
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+
+public class ExcelUtil {
+	
+	public void workBook() throws FileNotFoundException {
+		FileInputStream file = new FileInputStream(System.getProperty("user.dir")+"\\testdata\\data.xlsx");
+		XSSFWorkbook workbook = new XSSFWorkbook(file);
+	}
+}

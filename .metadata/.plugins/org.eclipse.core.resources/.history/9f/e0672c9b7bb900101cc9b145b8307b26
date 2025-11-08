@@ -1,0 +1,120 @@
+package testCases;
+
+import java.util.List;
+
+import org.openqa.selenium.WebElement;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import pageObjects.CartPage;
+import pageObjects.CheckoutPage;
+import pageObjects.HomePage;
+import pageObjects.ProductPage;
+import pageObjects.SearchResultPage;
+
+public class Test_Buy_Functionality extends BaseClass {
+
+	public void verifyBuyProductFunctionality() {
+		logger.info("****** verifyBuyProductFunctionality ******");
+		Test_Login_Functionality login = new Test_Login_Functionality();
+		login.login("tseqsaat@mail.com", "123qwea!");
+		buyProductBySearch("iMac", 1);
+	}
+
+	@Test
+	public void buyProductBySearch(String productName, int i) throws InterruptedException {
+		logger.info("****** verifyBuyProductFunctionality ******");
+
+		HomePage hp = new HomePage(driver);
+		SearchResultPage sr = new SearchResultPage(driver);
+		ProductPage pp = new ProductPage(driver);
+		CartPage cp = new CartPage(driver);
+		CheckoutPage chp = new CheckoutPage(driver);
+		
+
+		String msg;
+		
+		navigateToHomePage();
+ 
+		hp.enterSearchKey(productName);
+		hp.clickSearch();
+
+		System.out.println(sr.getSearchHeading());
+		waitFor5Sec.until(sr.searchHeadingIsPresent());
+
+		List<WebElement> searchResult = sr.getSearchResult();
+
+		for (WebElement webElement : searchResult) {
+			if (webElement.getText().equalsIgnoreCase(productName)) {
+				webElement.click();
+				break;
+			}
+			// make sure to stop the loop as soon as driver navigate to another page
+			// otherwise loop will continue and throw stale element error.
+		}
+
+		waitFor5Sec.until(pp.productTitleIsPresent());
+
+		pp.enterQuantity(i);
+		pp.addToCart();
+		msg = pp.getSuccessMsg();
+
+		if (!msg.toLowerCase().contains("success")) {
+			Assert.fail("Add to cart failed");
+		}
+
+		Thread.sleep(1000);
+		pp.closeAlert();
+		pp.goToCart();
+
+		cp.checkout();
+
+		waitFor5Sec.until(chp.checkoutPageHeadingIsPresent());
+
+		chp.clickNewShippingAddress();
+		if (chp.shippingAddressForm.isDisplayed()) {
+//		    fill shipping form
+			System.out.println("ship form is visible");
+
+			chp.enterFirstName("qas");
+			chp.enterLastName("qas");
+			chp.enterCompanyName("qas");
+			chp.enterAddressLine1("qas asaa");
+			chp.enterAddressLine2("");
+			chp.enterCity("london");
+			chp.enterPostCode("789654");
+			chp.selectCountry("India");
+			chp.selectState("Bihar");
+			chp.clickContinueBtn();
+
+			msg = chp.getAddressSaveSuccessMsg();
+			if (!msg.toLowerCase().contains("success")) {
+				Assert.fail("Address save failed");
+			}
+			chp.dismissSuccessMsg();
+			Thread.sleep(3000);
+		}
+		
+		
+
+		chp.selectDefaultShippingMethod();
+		msg = chp.getMethodSuccessMsg();
+		if (!msg.toLowerCase().contains("success")) {
+			Assert.fail("Select shipping failed");
+		}
+		chp.dismissSuccessMsg();
+
+		chp.selectDefaultPaymentMethod();
+		if (!msg.toLowerCase().contains("success")) {
+			Assert.fail("Select payment method failed");
+		}
+		chp.dismissSuccessMsg();
+
+		chp.enterComment("");
+		actions.moveToElement(chp.confirmOrderBtn).perform();
+		chp.clickConfirmOrder();
+
+//		sr.getSearchResult()
+		logger.info("****** verifyBuyProductFunctionality ******");
+	}
+}

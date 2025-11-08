@@ -1,0 +1,14 @@
+appUrl=http://localhost/Opencart/upload/index.php
+
+#Login Data
+loginEmail=ts@mail.com
+loginPass=123qwea!
+
+#Register Data
+fName=Test2	
+lName=Member
+regEmail=ts@mail.com
+regPass=123qwea!
+newsLetter=Y
+subscription=Y
+scenario=Valid Cred

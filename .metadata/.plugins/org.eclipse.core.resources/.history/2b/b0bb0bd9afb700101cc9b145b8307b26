@@ -1,0 +1,86 @@
+package pageObjects;
+
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+public class CheckoutPage extends BasePage {
+	
+//	Constructor
+	public CheckoutPage(WebDriver driver) {
+		super(driver);
+	}
+	
+//  Locators
+	@FindBy(xpath = "//h1[normalize-space()='Checkout']")
+	WebElement checkoutHeading;
+	
+	@FindBy(xpath = "//input[@id='input-shipping-firstname']")
+	WebElement fName;
+	
+	@FindBy(xpath = "//input[@id='input-shipping-lastname']")
+	WebElement lName;
+	
+	@FindBy(xpath = "//input[@id='input-shipping-company']")
+	WebElement compName;
+	
+	@FindBy(xpath = "//input[@id='input-shipping-address-1']")
+	WebElement address1;
+	
+	@FindBy(xpath = "//input[@id='input-shipping-address-2']")
+	WebElement address2;
+	
+	@FindBy(xpath = "//input[@id='input-shipping-city']")
+	WebElement city;
+	
+	@FindBy(xpath = "//input[@id='input-shipping-postcode']")
+	WebElement postCode;
+	
+	@FindBy(xpath = "//select[@id='input-shipping-country']")
+	WebElement countryDropDown;
+	
+	@FindBy(xpath = "//select[@id='input-shipping-zone']")
+	WebElement stateDropDown;
+	
+	@FindBy(xpath = "//a[contains(text(),'Checkout')]")
+	WebElement checkoutBtn;
+	
+	@FindBy(xpath = "//div[contains(text(),'Success: You have changed shipping address!')]")
+	WebElement addressSaveSuccessMsg;
+	
+	@FindBy(xpath = "//button[@id='button-shipping-methods']")
+	WebElement choseShipMethodBtn;
+	
+	@FindBy(xpath = "//button[@id='button-shipping-method']")
+	WebElement selectShipMethodBtn;
+	
+	@FindBy(xpath = "//button[@id='button-payment-methods']")
+	WebElement chosePaymentMethodBtn;
+	
+	@FindBy(xpath = "//button[@id='button-payment-method']")
+	WebElement selectPaymentMethodBtn;
+	
+	@FindBy(xpath = "//div[@class='alert alert-success alert-dismissible']")
+	WebElement methodSuccessMsg;
+
+	
+//	//*[@id="output-cart"]/table/tbody/tr[1]/td[3]/form/div/input[1]
+
+	
+//	Actions
+	public String getProductTitle(WebElement product) {
+		return product.findElement(By.xpath("./td[2]/a")).getText();
+	}
+	public String getProductQuantitiy(WebElement product) {
+		return product.findElement(By.xpath("./td[3]/form/div/input[1]")).getAttribute("value");
+	}
+	public void checkout() {
+		checkoutBtn.click();
+	}
+	
+
+	
+}

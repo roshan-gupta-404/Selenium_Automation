@@ -1,0 +1,128 @@
+package testCases;
+
+import java.io.IOException;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import pageObjects.AccountCreatedPage;
+import pageObjects.HomePage;
+import pageObjects.RegisterPage;
+import utils.ExcelDataProvider;
+import utils.Screenshot;
+
+public class Test_Register_Functionality extends BaseClass {
+
+	@Test(dataProvider = "registerData", dataProviderClass = ExcelDataProvider.class, groups= {"Functional"})
+	public void verifyAccountRegisteration(String fName, String lName, String email, String pass, String newsLetter,
+			String privacyPolicy, String caseName, String expectedResult, String expectedStatus, String actualStatus)
+			throws InterruptedException, IOException {
+		
+		// Initializing Page objects
+		HomePage homepage = new HomePage(driver);
+		RegisterPage registerpage = new RegisterPage(driver);
+		AccountCreatedPage acp = new AccountCreatedPage(driver);
+
+		System.out.println("Executing: " + caseName);
+		
+		navigateToHomePage();
+
+		// Navigating to registration page
+		homepage.clickMyAccount();
+		homepage.clickRegister();
+
+//		Filling form
+		registerpage.enterFirstName(fName);
+		registerpage.enterLastName(lName);
+		registerpage.enterEmail(email);
+		registerpage.enterPassword(pass);
+
+//			Scrolling and filling hidden fields
+		try {
+			registerpage.scrollIntoView(registerpage.continueButton); // Scrolling down
+			wait.until(ExpectedConditions.elementToBeClickable(registerpage.continueButton));
+
+			if ("Y".equals(newsLetter.toUpperCase()) && !registerpage.newsLetterCheckbox.isSelected())
+				registerpage.subscibeNewsletter();
+			if ("Y".equals(privacyPolicy.toUpperCase()) && !registerpage.privacyPolicyCheckbox.isSelected())
+				registerpage.agreePrivacyPolicy();
+
+			registerpage.submitForm();
+
+		} catch (Exception pe) {
+			try {
+				registerpage.scrollIntoView(registerpage.continueButton);
+				wait.until(ExpectedConditions.elementToBeClickable(registerpage.continueButton));
+
+				if ("Y".equals(newsLetter.toUpperCase()) && !registerpage.newsLetterCheckbox.isSelected())
+					registerpage.subscibeNewsletter();
+				if ("Y".equals(privacyPolicy.toUpperCase()) && !registerpage.privacyPolicyCheckbox.isSelected())
+					registerpage.agreePrivacyPolicy();
+
+				registerpage.submitForm();
+
+			} catch (Exception se) {
+				System.out.println(se.getMessage());
+			}
+		}
+
+//		 Waiting for either new page loads or error message pop-up.
+		try {
+			waitFor5Sec.until(ExpectedConditions.or(
+					ExpectedConditions.textToBePresentInElementLocated(By.cssSelector("div[id='content'] h1"),
+							"Your Account Has Been Created!"),
+					ExpectedConditions.visibilityOfElementLocated(
+							By.xpath("//div[@class='alert alert-danger alert-dismissible']"))));
+		} catch (Exception pe) {
+			try {
+				waitFor5Sec.until(ExpectedConditions.or(
+						ExpectedConditions.textToBePresentInElementLocated(By.cssSelector("div[id='content'] h1"),
+								"Your Account Has Been Created!"),
+						ExpectedConditions.visibilityOfElementLocated(
+								By.xpath("//div[@class='alert alert-danger alert-dismissible']"))));
+			} catch (Exception se) {
+				System.out.println(se.getMessage());
+			}
+		}
+
+//			verifying the test result
+		
+
+		try {
+			if (getTitleOfPage().equals("Your Account Has Been Created!")) {
+				softAssert.assertTrue(true);
+				acp.clickContinue();
+				acp.clickMyAccount();
+				acp.clickLogout();
+			} else {
+				WebElement errorMsg = registerpage.errMsg;
+				System.out.println("❌ Registration failed: " + errorMsg.getText());
+				Screenshot.elementScreenshot(errorMsg, caseName);
+
+//				softAssert.fail("❌ Registration failed: " + errorMsg.getText());
+				Assert.fail();
+			}
+		} catch (Exception e) {
+//			softAssert.fail("❌ Registration failed: " + e.getMessage());
+			Assert.fail();
+		}
+
+		
+
+	}
+
+}
+
+//if ("User gets registered".equals(expectedResult)) {
+//excel.setValuesInCell(row, 9, "Fail");
+//excel.setFillRed(row, 9);
+//} else {
+//excel.setValuesInCell(row, 9, "Pass");
+//excel.setFillGreen(row, 9);
+//}
+
+//excel.setValuesInCell(row, 9, "Fail");
+//excel.setFillRed(row, 9);

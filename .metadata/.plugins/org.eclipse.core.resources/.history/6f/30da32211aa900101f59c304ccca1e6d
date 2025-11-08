@@ -1,0 +1,56 @@
+package utils;
+
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+
+import org.apache.poi.ss.usermodel.FillPatternType;
+import org.apache.poi.ss.usermodel.IndexedColors;
+import org.apache.poi.xssf.usermodel.XSSFRow;
+import org.apache.poi.xssf.usermodel.XSSFSheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+
+public class WritingDataIntoExcel {
+	FileOutputStream outputFile;
+	XSSFWorkbook outputWorkbook;
+	XSSFSheet sheet;
+	
+	public WritingDataIntoExcel(String path) throws FileNotFoundException {
+		outputFile = new FileOutputStream(System.getProperty("user.dir")+path);
+		outputWorkbook = new XSSFWorkbook();
+	
+	}
+	
+	public XSSFSheet createSheet(String sheetName) {
+		sheet = outputWorkbook.createSheet(sheetName);
+		System.out.println("sheet is created");
+		return sheet;
+	}
+	
+	public XSSFRow createRow(int rowNum) {
+		XSSFRow row =  sheet.createRow(rowNum);
+		System.out.println("row is created" + rowNum);
+		return row;
+	}
+	
+	public void setValuesInCell(XSSFRow row,int cellNum, String value) {
+		row.createCell(cellNum).setCellValue(value);
+		System.out.println("cell is created");
+	}
+	
+	public void setFillGreen() {
+		style.setFillForegroundColor(IndexedColors.LIGHT_GREEN.getIndex());
+		style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+		cell.setCellStyle(style);
+	}
+	
+	public void saveWorkbook() throws IOException {
+		outputWorkbook.write(outputFile);
+		System.out.println("workbook is saved");
+	}
+	
+	public void closeWorkbook() throws IOException {
+		outputWorkbook.close();
+		outputFile.close();
+	}
+}

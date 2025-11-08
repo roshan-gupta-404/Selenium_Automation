@@ -1,0 +1,57 @@
+package utils;
+
+import java.io.FileInputStream;
+import java.io.IOException;
+
+import org.apache.poi.xssf.usermodel.XSSFSheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+
+public class ExcelUtil {
+	FileInputStream file;
+	XSSFWorkbook myWorkbook;
+	XSSFSheet mySheet;
+	
+	public ExcelUtil(String path) throws IOException {
+		 file = new FileInputStream(System.getProperty("user.dir")+path);
+		 myWorkbook = new XSSFWorkbook(file);
+		 
+	}
+	
+	public void openSheet(String sheetName) {
+		mySheet = myWorkbook.getSheet(sheetName);
+	}
+	
+	public int getRowsCount() {
+		return mySheet.getLastRowNum();
+	}
+	
+	public int getColumnCountInRow(int row) {
+		if(getRowsCount()>=1 && getRowsCount()>=row && row!=0) {
+			return mySheet.getRow(row).getLastCellNum();			
+		}
+		else {
+			return 0;
+		}
+	}
+	
+	public boolean isSheetEmpty() {
+		if(getRowsCount()>=1) return false;
+		else return true;
+	}
+	
+	
+	
+	public String getCellValue(int row, int column) {
+		DataFormator formator = new DataFormator();
+		return mySheet.getRow(row).getCell(column).toString();
+	}
+	
+	
+	public void closeWorkbook() throws IOException {
+		myWorkbook.close();
+		file.close();
+		
+	}
+	
+	
+}

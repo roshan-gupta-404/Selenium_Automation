@@ -1,0 +1,60 @@
+package ts_01_register_functionality;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import pageObjects.AccountCreatedPage;
+import pageObjects.HomePage;
+import pageObjects.RegisterPage;
+
+public class Test_Register_Functionality extends BaseClass {
+
+	@Test
+	public void verifyAccountRegisteration() throws InterruptedException {
+		// Initializing Page objects
+		HomePage homepage = new HomePage(driver);
+		RegisterPage registerpage = new RegisterPage(driver);
+		AccountCreatedPage acp = new AccountCreatedPage(driver);
+
+		String expMsg = "Your Account Has Been Created!";
+		String actMsg;
+
+		// Navigating to registration page
+		homepage.clickMyAccount();
+		homepage.clickRegister();
+
+		// Filling form
+		registerpage.enterFirstName("Test");
+		registerpage.enterLastName("Member");
+		registerpage.enterEmail("tsedsat@email.com");
+		registerpage.enterPassword("T1@estmember");
+		registerpage.scrollIntoView(registerpage.continueButton);
+		wait.until(ExpectedConditions.elementToBeClickable(registerpage.continueButton));
+//		Thread.sleep(1000);
+		registerpage.subscibeNewsletter();
+		registerpage.agreePrivacyPolicy();
+		registerpage.submitForm();
+
+		wait.until(ExpectedConditions.or(
+			    ExpectedConditions.titleIs("Your Account Has Been Created!"),
+			    ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[@class='alert alert-danger alert-dismissible']"))
+			));
+		
+		if (getTitleOfPage().equals("Your Account Has Been Created!")) {
+		    System.out.println("✅ Registration successful!");
+		} else {
+		    WebElement errorMsg = driver.findElement(By.xpath("//div[@class='alert alert-danger alert-dismissible']"));
+		    System.out.println("❌ Registration failed: " + errorMsg.getText());
+		}
+		
+//		waitFor5Sec.until(ExpectedConditions.titleIs("Your Account Has Been Created"));
+		// Verifying whether registration was successful or not.
+//		String msg = driver.findElement(By.xpath("//h1[normalize-space()='Your Account Has Been Created!']")).getText();
+//		actMsg = acp.getSucessMsg();
+//		Assert.assertEquals(actMsg, expMsg, "Registration Failed");
+	}
+
+}
